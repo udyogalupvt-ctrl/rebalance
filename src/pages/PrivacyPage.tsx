@@ -11,12 +11,12 @@ export default function Privacy() {
           eyebrow="Privacy"
           title="What we collect, and why."
           intro="This describes exactly what this website stores about you, where it goes, and how to have it removed."
-          updated="11 September 2026"
+          updated="28 December 2026"
           sections={[
             {
               heading: "What the assessment collects",
               body: [
-                "The assessment form asks for your name, age, gender, phone number, email address, postal address, city, state and pincode, along with your preferred consultation mode.",
+                "The assessment form asks for your name, age, gender, phone number, email address and city.",
                 "It also asks for health information: your weight and height, recent weight change, your goals, past medical history, current symptoms, supplement history and current medications, plus a record of what you ate on a recent day.",
                 "This is clinical information. It is collected so the practitioner can prepare for your consultation, and for no other purpose.",
               ],
@@ -24,8 +24,8 @@ export default function Privacy() {
             {
               heading: "Payment screenshots",
               body: [
-                "To confirm a consultation you upload a screenshot of your payment. The image is stored with Cloudinary, a media hosting service, and the link to it is kept alongside your assessment.",
-                "We do not collect or store card numbers, UPI PINs or bank credentials. The payment happens in your own banking or UPI app; we only ever see the screenshot you choose to upload.",
+                "The discovery call is currently free, so the form does not ask for a payment. If you uploaded a payment screenshot earlier, the image is stored with Cloudinary, a media hosting service, and the link to it is kept alongside that assessment.",
+                "We do not collect or store card numbers, UPI PINs or bank credentials. Payments happen in your own banking or UPI app.",
               ],
             },
             {

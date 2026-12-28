@@ -11,13 +11,13 @@ export default function Terms() {
           eyebrow="Terms"
           title="How working together works."
           intro="The terms that apply when you submit an assessment or book a consultation."
-          updated="6 September 2026"
+          updated="28 December 2026"
           sections={[
             {
               heading: "What the service is",
               body: [
-                "GoRebalance provides clinical nutrition consultations and personalised nutrition programs, delivered in person in Kakinada or online.",
-                "Submitting an assessment is a request for a consultation. It is confirmed once the practice has reviewed your submission and verified your payment, and has contacted you to schedule.",
+                "GoRebalance provides clinical nutrition consultations and personalised nutrition programs, delivered online.",
+                "Submitting an assessment is a request for a consultation. It is confirmed once the practice has reviewed your submission and has contacted you to schedule.",
               ],
             },
             {
@@ -30,8 +30,8 @@ export default function Terms() {
             {
               heading: "Payments",
               body: [
-                "The consultation fee is payable in advance and is confirmed by uploading a payment screenshot with your assessment. Program pricing beyond that is discussed with you privately.",
-                "If a payment cannot be matched to a record, the practice will contact you. Your assessment is not lost while that is resolved.",
+                "The discovery call is currently free as a launch offer. Program fees are shown on the Programs page and are confirmed with you before you enrol.",
+                "Launch prices and offers may change. The fee that applies to you is the one confirmed when you enrol.",
               ],
             },
             {

@@ -325,7 +325,7 @@ export const EnquiryForm = () => {
                     </Label>
                     <Input
                       id="city"
-                      placeholder="e.g. Kakinada"
+                      placeholder="Your city"
                       {...register("city")}
                       className={cn(
                         "h-[50px] bg-background border-[1.5px] rounded-[14px] px-4 text-[15px] focus-visible:ring-primary-soft focus-visible:border-primary",

@@ -14,7 +14,7 @@ import {
   Soup,
   Stethoscope,
 } from "lucide-react";
-import { useAssessment } from "@/context/AssessmentContext";
+import { FORM_STAGE_COUNT, useAssessment } from "@/context/AssessmentContext";
 import {
   lifestyleSchema,
   GENERAL_SYMPTOMS,
@@ -238,7 +238,7 @@ export default function StepLifestyle() {
       <div className="af-sr-only" aria-live="assertive" ref={errorAnnouncerRef} />
 
       <div className="af-heading-block" style={{ position: "relative" }}>
-        <span className="sr-only">Step 3 of 5</span>
+        <span className="sr-only">Step 3 of {FORM_STAGE_COUNT}</span>
         <h2 className="af-title">Your lifestyle and food habits.</h2>
         <p className="af-subtitle">
           How you eat, sleep, move and feel day to day — now, and in the past if it was different.

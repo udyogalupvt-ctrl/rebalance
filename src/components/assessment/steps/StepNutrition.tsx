@@ -16,7 +16,8 @@ import {
   Loader2,
   Check,
 } from "lucide-react";
-import { useAssessment } from "@/context/AssessmentContext";
+import { discoveryCall } from "@/data/content";
+import { FORM_STAGE_COUNT, useAssessment } from "@/context/AssessmentContext";
 import { nutritionSchema, type Nutrition } from "@/schemas/assessment";
 import { FormField, TextInput, TextArea, RadioPills } from "@/components/assessment/fields";
 
@@ -171,7 +172,7 @@ export default function StepNutrition() {
   const onSubmit = useCallback(async () => {
     await markStepComplete("nutrition");
     // Advance to review screen
-    goToStep("payment");
+    goToStep(discoveryCall.free ? "review" : "payment");
   }, [markStepComplete, goToStep]);
 
   const onError = useCallback(
@@ -229,7 +230,7 @@ export default function StepNutrition() {
         {/* The step counter lives in <StepProgress> now — it was
             printing the step number twice on phones, once in the progress bar
             and once here. */}
-        <span className="sr-only">Step 4 of 5</span>
+        <span className="sr-only">Step 4 of {FORM_STAGE_COUNT}</span>
         <h2 className="af-title">What did you eat yesterday?</h2>
         <p className="af-subtitle">
           A single honest day tells us more than a week of what you think you should have eaten.

@@ -18,6 +18,7 @@ import {
   Timestamp,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { discoveryCall } from "@/data/content";
 import {
   detailsSchema,
   paymentSchema,
@@ -105,7 +106,7 @@ const DEBOUNCE_MS = 600;
  * second screen, before a single health question, is what the practice
  * asked to change.
  */
-const STEPS: AssessmentStep[] = [
+const ALL_STEPS: AssessmentStep[] = [
   "details",
   "health",
   "lifestyle",
@@ -114,6 +115,12 @@ const STEPS: AssessmentStep[] = [
   "review",
   "complete",
 ];
+
+/** No payment step while the discovery call is free. */
+const STEPS = ALL_STEPS.filter((s) => s !== "payment" || !discoveryCall.free);
+
+/** How many numbered stages the visitor fills in (review and complete are not counted). */
+export const FORM_STAGE_COUNT = STEPS.length - 2;
 
 const STEP_SCHEMAS = {
   details: detailsSchema,
@@ -183,6 +190,8 @@ function restoreDraft(): AssessmentState | null {
         return {
           ...initialState(),
           ...saved,
+          // A draft left on a step that no longer exists resumes at the review.
+          currentStep: STEPS.includes(saved.currentStep) ? saved.currentStep : "review",
           data: { ...emptyData, ...(saved.data ?? {}) },
           lastSavedAt: saved.savedAt,
         };
@@ -388,7 +397,9 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
         payment: state.data.payment,
         consent,
         status: "new",
-        verificationStatus: state.data.payment.verificationStatus || "pending",
+        verificationStatus: discoveryCall.free
+          ? "not_required"
+          : state.data.payment.verificationStatus || "pending",
         reviewedBy: null,
         reviewedAt: null,
         adminNotes: "",
@@ -431,7 +442,9 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
           firstName: fullName.split(/\s+/)[0] ?? "",
           phoneLast4: phone.slice(-4),
           status: "new",
-          verificationStatus: state.data.payment.verificationStatus || "pending",
+          verificationStatus: discoveryCall.free
+            ? "not_required"
+            : state.data.payment.verificationStatus || "pending",
           submittedAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         }),

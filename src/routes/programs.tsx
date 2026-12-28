@@ -8,7 +8,7 @@ export const Route = createFileRoute("/programs")({
       {
         name: "description",
         content:
-          "Four levels of personalised nutrition support, from a Single Consultation to the 6-Month Rebalance Program — and the areas of nutrition support Go Rebalance works in.",
+          "Gut Health and Metabolic Health nutrition programs from Go Rebalance, with what each one includes and its price. Not sure which to choose? Book a free discovery call.",
       },
     ],
   }),

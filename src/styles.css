@@ -1391,3 +1391,8 @@
 .footer-nav > summary::marker {
   content: "";
 }
+
+/* First section of a page that has no hero: clears the fixed header. */
+.page-top {
+  padding-top: calc(var(--header-h) + clamp(32px, 5vw, 64px));
+}

@@ -38,7 +38,7 @@ import { PillRail } from "@/components/shared/AutoScroller";
  */
 const TRUST_ICONS = [ShieldCheck, Video, Soup];
 
-/** "Rebalance From Within." — the last word set in the accent italic. */
+/** "Balance From Within." — the last word set in the accent italic. */
 function Headline({ text }: { text: string }) {
   const cut = text.trimEnd().lastIndexOf(" ");
   if (cut < 0) return <>{text}</>;
@@ -149,31 +149,6 @@ export function BriefHero() {
               </Link>
             </motion.div>
 
-            {/* One drifting line on a phone, a wrapped row from sm up. These
-                three chips used to wrap into three stacked rows at 390px,
-                which pushed the two buttons above them off the first screen
-                — the worst possible trade on the one view that decides
-                whether anybody stays. */}
-            <motion.div {...rise(0.36, 10)} className="mt-8 w-full lg:mt-10">
-              <PillRail label="How the practice works" className="justify-center lg:justify-start">
-                {briefHero.trust.map((label, i) => {
-                  const Icon = TRUST_ICONS[i] ?? CircleCheck;
-                  return (
-                    <span
-                      key={label}
-                      className="inline-flex items-center gap-2 whitespace-nowrap rounded-pill border border-border bg-[rgba(var(--surface-rgb),0.9)] px-3.5 py-2 font-jakarta text-[13px] text-text-muted"
-                    >
-                      <Icon
-                        className="h-[15px] w-[15px] shrink-0 text-primary"
-                        aria-hidden="true"
-                      />
-                      {label}
-                    </span>
-                  );
-                })}
-              </PillRail>
-            </motion.div>
-
             <motion.div {...rise(0.46, 0)} className="mt-9">
               <HeroBackdropDots
                 slides={HOME_HERO_SLIDES}
@@ -207,9 +182,6 @@ export function BriefHero() {
                   className="h-[84px] w-[68px] shrink-0 rounded-[34px_34px_14px_14px] border border-[rgba(var(--primary-rgb),0.18)] object-cover object-[50%_14%]"
                 />
                 <div className="min-w-0">
-                  <p className="fs-eyebrow mb-1.5 text-primary-contrast">
-                    {heroPracticeCard.eyebrow}
-                  </p>
                   <p
                     id="practice-lead-name"
                     className="font-fraunces text-[19px] font-medium leading-tight text-text"

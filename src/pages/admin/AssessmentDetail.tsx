@@ -1177,7 +1177,9 @@ export default function AssessmentDetail() {
                   fontSize: 13,
                 }}
               >
-                No payment attached
+                {data.verificationStatus === "not_required"
+                  ? "Free discovery call, no payment needed"
+                  : "No payment attached"}
               </div>
             )}
           </div>

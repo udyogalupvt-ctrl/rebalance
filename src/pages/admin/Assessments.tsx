@@ -288,6 +288,8 @@ export default function AssessmentsList() {
   };
 
   const renderPaymentChip = (status: string) => {
+    if (status === "not_required")
+      return <span className="af-pay-chip af-pay-chip--pending">Free call</span>;
     if (status === "verified")
       return (
         <span className="af-pay-chip af-pay-chip--verified">
@@ -409,6 +411,7 @@ export default function AssessmentsList() {
             { value: "pending", label: "Pending verification" },
             { value: "verified", label: "Verified" },
             { value: "not_verified", label: "Not verified" },
+            { value: "not_required", label: "Free call" },
           ]}
           // paddingBlock must be cleared wherever a fixed height is imposed:
           // .af-control ships 14px top and bottom, which with a 21px line box

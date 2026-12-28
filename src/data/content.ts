@@ -50,7 +50,7 @@ import type { Testimonial } from "@/types/content";
 export const brand = {
   name: "Go Rebalance",
   /** The practice's line, set under the logo. */
-  tagline: "Rebalance From Within.",
+  tagline: "Balance From Within.",
   /** The positioning statement. Under review as a tagline, so one place only. */
   positioning: "Personalised nutrition. Gut health at the core.",
   practitioner: "Sai Sowjanya Penmetsa",
@@ -69,7 +69,7 @@ export const brand = {
   instagramUrl: "https://instagram.com/gorebalance",
   whatsapp:
     "https://wa.me/919390414536?text=Hi%20Go%20Rebalance%2C%20I%27d%20like%20to%20know%20more%20about%20your%20programs",
-  hours: "Mon – Sat · 10:00 AM – 7:00 PM",
+  hours: "Mon – Sat · 10:00 AM – 6:00 PM",
 };
 
 export const locations = [
@@ -83,7 +83,7 @@ export const locations = [
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d122046.22384214589!2d82.16488344933994!3d16.95874284895697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a382841300ad8c7%3A0x11cc714d6423377b!2sKakinada%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1709123456790!5m2!1sen!2sin",
     mapDirectionsUrl:
       "https://www.google.com/maps/search/?api=1&query=Kakinada%2C%20Andhra%20Pradesh",
-    hours: ["Mon – Sat · 10:00 AM – 7:00 PM", "Sunday · Closed"],
+    hours: ["Mon – Sat · 10:00 AM – 6:00 PM", "Sunday · Closed"],
     note: "Consultation Clinic",
   },
 ];
@@ -170,7 +170,7 @@ export const contactMethods = [
     label: "CALL",
     value: "+91 93904 14536",
     subLine:
-      "Mon – Sat, 10:00 AM – 7:00 PM. If we're mid-consultation, leave a message and we'll return the call.",
+      "Mon – Sat, 10:00 AM – 6:00 PM. If we're mid-consultation, leave a message and we'll return the call.",
     action: "Call now",
     href: `tel:${brand.phoneRaw}`,
     color: "var(--primary)",
@@ -222,8 +222,7 @@ export const faqs = [
   {
     id: "online-person",
     question: "Are consultations online or in person?",
-    answer:
-      "Both. We consult in person at our clinic in Kakinada, Andhra Pradesh, and online with clients across India. Online consultations follow exactly the same protocol — the assessment, the plan and the follow-ups are identical.",
+    answer: "All consultations are online, with clients across India.",
   },
   {
     id: "supplements",
@@ -270,8 +269,8 @@ export const practitionerStory = {
     // Was a stock photograph of a stranger, captioned with the practitioner's
     // name — a false attribution on the page that introduces her.
     src: "/founder.jpg",
-    alt: "Sai Sowjanya Penmetsa at her desk in the GoRebalance clinic, Kakinada",
-    caption: "Sai Sowjanya Penmetsa at the Kakinada clinic",
+    alt: "Sai Sowjanya Penmetsa at her desk",
+    caption: "Sai Sowjanya Penmetsa",
   },
   intro:
     "Most people arrive at a nutritionist with a list of symptoms and a folder of reports that say nothing is wrong. Bloating that has lasted years. Cycles that never settled. Fatigue that sleep doesn't fix. They have usually been told, kindly and repeatedly, that this is normal. It rarely is.",
@@ -445,7 +444,7 @@ export const videoHighlights: VideoHighlight[] = [
   },
   {
     id: "kakinada-clinic",
-    title: "Inside the Kakinada clinic",
+    title: "Inside the practice",
     description: "A short tour of the consultation space and how sessions are structured.",
     poster:
       "https://images.unsplash.com/photo-1636647511729-6703539ba71f?auto=format&fit=crop&q=80&w=1200",
@@ -518,7 +517,7 @@ export const practitioner = {
   /* The real photograph, not a stock portrait of someone else. */
   image: "/founder.jpg",
   bio: [
-    "I'm Sai Sowjanya Penmetsa, a dietitian with specialised education in gut health, working across digestive, hormonal and metabolic nutrition. I consult from my clinic in Kakinada, Andhra Pradesh — and online with clients across India.",
+    "I'm Sai Sowjanya Penmetsa, a dietitian with specialised education in gut health, working across digestive, hormonal and metabolic nutrition. I consult online with clients across India.",
     "My approach is simple: symptoms are messages, not problems to be silenced. Before I build a single meal plan, I want to understand your digestion, your sleep, your stress, your cycle and what your day actually looks like. That's where the real answers live.",
     "Every plan I create is built around real Indian food — your kitchen, your family's meals, your schedule and your budget. No exotic ingredients, no crash diets, no protocols you'll abandon in three weeks.",
   ],
@@ -545,7 +544,6 @@ export const credibilityItems = [
   { icon: HeartPulse, label: "PCOS & Hormonal Support" },
   { icon: Activity, label: "IBS · Bloating · Acidity" },
   { icon: Video, label: "Online Consultations Pan-India" },
-  { icon: MapPin, label: "Kakinada Clinic" },
 ];
 
 export const processSteps = [
@@ -620,7 +618,7 @@ export const aboutCtaCopy = {
 export const briefBrand = {
   name: "Go Rebalance",
   /** The practice's line — set under the logo and as the home headline. */
-  tagline: "Rebalance From Within.",
+  tagline: "Balance From Within.",
   /** The positioning statement. Under review as a tagline, so one place only. */
   positioning: "Personalised nutrition. Gut health at the core.",
   founder: "Sai Sowjanya Penmetsa",
@@ -635,15 +633,13 @@ export const briefBrand = {
 export const briefHero = {
   /** The line above the headline — the practice asked for her title here. */
   badge: briefBrand.founderRole,
-  headline: "Rebalance From Within.",
+  headline: "Balance From Within.",
   positioning: briefBrand.positioning,
   supporting: "Nutrition guidance designed around your body, your lifestyle and your needs.",
-  trust: ["Evidence-conscious care", "1-on-1 online consultations", "Personalised food strategies"],
 };
 
 /** The card beside the hero copy. */
 export const heroPracticeCard = {
-  eyebrow: "PRACTICE LEAD",
   name: briefBrand.founder,
   /* Not the title again: it now sits directly above the headline. */
   role: "Founder, Go Rebalance",
@@ -759,83 +755,202 @@ export const approachCopy = {
 
 /* ------------------------------------------------------------ programs */
 /**
- * The four levels of support.
- *
- * No prices, anywhere. `duration` is the short label above each title; the
- * practice's reference design sets it there so the four read as a ladder of
- * commitment before any detail is read.
+ * Two categories, each with its own programs and prices, from the practice's
+ * "webside changes" document. `price` is what the client pays now;
+ * `originalPrice` is the full price it replaces during the launch.
  */
-export const programs = [
+export interface Program {
+  id: string;
+  title: string;
+  /** The name inside its category, where "Gut Health" is already said. */
+  shortTitle: string;
+  duration: string;
+  price: string;
+  originalPrice?: string;
+  priceNote: string;
+  summary: string;
+  whoFor?: string[];
+  includes?: string[];
+  note?: string;
+  signature?: boolean;
+}
+
+export interface ProgramGroup {
+  id: string;
+  icon: typeof Activity;
+  title: string;
+  intro: string;
+  /** What the category covers. A label groups several concerns under one name. */
+  areas: { label?: string; items: string[] }[];
+  programs: Program[];
+}
+
+export const programGroups: ProgramGroup[] = [
   {
-    id: "single",
-    slug: "single-consultation",
-    duration: "One-time session",
-    title: "Single Consultation",
-    summary:
-      "One focused consultation to understand where you are, what your nutrition needs and what your next steps could look like.",
-    points: [
-      "Personalised nutrition assessment",
-      "Review of relevant health reports",
-      "Clear, practical next steps",
+    id: "gut-health",
+    icon: Activity,
+    title: "Gut Health",
+    intro: "A personalised, food-first approach to better gut health.",
+    areas: [{ items: ["IBS", "IBD", "SIBO", "Acid reflux", "Bloating"] }],
+    programs: [
+      {
+        id: "gut-21-day",
+        title: "21-Day Gut Health Rebalancing Program",
+        shortTitle: "21-Day Rebalancing Program",
+        duration: "21 days",
+        price: "₹4,999",
+        priceNote: "One-time program fee",
+        summary: "One person. One personalised plan. 21 days of guided support.",
+        includes: [
+          "Initial one-to-one consultation",
+          "Personalised nutrition plan",
+          "21 days of individualised nutrition guidance",
+          "Daily WhatsApp support",
+          "21 educational gut-health videos",
+          "Gut-friendly recipe collection",
+          "Daily habit tracker",
+          "Progress monitoring",
+          "Final one-to-one consultation",
+          "Post-program maintenance guidance",
+        ],
+        note: "No generic diet charts. No extreme restrictions.",
+      },
+      {
+        id: "gut-12-week",
+        title: "12-Week Gut Health Rebalancing Program",
+        shortTitle: "3-Month Rebalance Program",
+        duration: "12 weeks / 3 months",
+        price: "₹14,999",
+        originalPrice: "₹17,999",
+        priceNote: "Launch price",
+        summary:
+          "Six one-to-one consultations, personalised nutrition plan and weekday WhatsApp support.",
+        whoFor: [
+          "Individuals with IBS",
+          "Individuals with IBD, including Crohn's disease and ulcerative colitis",
+          "Individuals with SIBO",
+          "Individuals experiencing GERD or acid reflux",
+          "People with recurring bloating, gas and abdominal discomfort",
+          "Individuals with irregular bowel habits or food-tolerance concerns",
+        ],
+        includes: [
+          "Comprehensive initial nutrition consultation",
+          "Detailed assessment of medical history, symptoms and food habits",
+          "Individualised nutrition and meal plan",
+          "Six one-to-one consultations over 12 weeks",
+          "Regular nutrition plan reviews and modifications",
+          "Gut-friendly recipe collection and food guides",
+          "Symptom and bowel habit tracking",
+          "Daily weekday WhatsApp nutrition support",
+          "Final progress assessment and maintenance guidance",
+        ],
+        signature: true,
+      },
+      {
+        id: "gut-24-week",
+        title: "24-Week Gut Health Rebalancing Program",
+        shortTitle: "6-Month Rebalance Program",
+        duration: "24 weeks / 6 months",
+        price: "₹29,999",
+        originalPrice: "₹32,999",
+        priceNote: "Launch price",
+        summary: "Extended nutrition support with long-term maintenance guidance.",
+        includes: [
+          "Twelve one-to-one consultations",
+          "Extended nutrition support",
+          "Regular plan modifications",
+          "Long-term maintenance guidance",
+        ],
+      },
     ],
-    cta: "Explore Consultation",
-    signature: false,
   },
   {
-    id: "gut-reset",
-    slug: "21-day-gut-reset",
-    duration: "21 days",
-    title: "21-Day Gut Reset",
-    summary:
-      "A guided 21-day experience to understand your gut, simplify your nutrition and begin building better digestive habits.",
-    points: [
-      "Gut-focused nutrition guidance",
-      "Personalised food & lifestyle strategies",
-      "Guided support for 21 days",
+    id: "metabolic-health",
+    icon: Gauge,
+    title: "Metabolic Health",
+    intro: "Personalised nutrition guidance to support better metabolic health.",
+    areas: [
+      { label: "Weight management", items: [] },
+      {
+        label: "Hormonal health",
+        items: ["PCOD", "PMS-related concerns", "Thyroid-related concerns"],
+      },
+      {
+        label: "Metabolic health",
+        items: [
+          "Insulin resistance",
+          "Prediabetes",
+          "Type 2 diabetes",
+          "Fatty liver",
+          "High cholesterol and dyslipidemia",
+          "High blood pressure",
+        ],
+      },
+      { label: "Women's health", items: ["Preconception", "Pregnancy", "Women's nutrition"] },
     ],
-    cta: "Explore Gut Reset",
-    signature: false,
-  },
-  {
-    id: "rebalance-3",
-    slug: "3-month-rebalance",
-    duration: "12 weeks",
-    title: "3-Month Rebalance Program",
-    summary:
-      "A 12-week personalised nutrition journey where we assess, plan, follow up and adapt your strategy as you progress.",
-    points: [
-      "In-depth personalised assessment",
-      "12 weekly consultations",
-      "Ongoing nutrition & WhatsApp support",
+    programs: [
+      {
+        id: "metabolic-single",
+        title: "Single Consultation",
+        shortTitle: "Single Consultation",
+        duration: "One-time session",
+        price: "₹1,499",
+        priceNote: "One-time fee",
+        summary: "A one-time metabolic health assessment and nutrition guidance.",
+      },
+      {
+        id: "metabolic-1-month",
+        title: "1-Month Program",
+        shortTitle: "1-Month Program",
+        duration: "1 month",
+        price: "₹3,999",
+        priceNote: "Program fee",
+        summary: "Personalised nutrition planning with a follow-up.",
+      },
+      {
+        id: "metabolic-2-month",
+        title: "2-Month Program",
+        shortTitle: "2-Month Program",
+        duration: "2 months",
+        price: "₹6,999",
+        priceNote: "Program fee",
+        summary: "Structured nutrition support with progress monitoring.",
+      },
+      {
+        id: "metabolic-3-month",
+        title: "3-Month Program",
+        shortTitle: "3-Month Program",
+        duration: "3 months",
+        price: "₹9,999",
+        priceNote: "Program fee",
+        summary: "Extended nutrition guidance with regular reviews and modifications.",
+      },
     ],
-    note: "Your plan. Your progress. Your support.",
-    cta: "Explore Rebalance",
-    signature: true,
-  },
-  {
-    id: "rebalance-6",
-    slug: "6-month-rebalance",
-    duration: "24 weeks / 6 months",
-    title: "6-Month Rebalance Program",
-    summary:
-      "Longer-term personalised nutrition support for those who need more time, deeper guidance and continuity of care.",
-    points: [
-      "Long-term personalised strategy",
-      "Regular progress reviews & adjustments",
-      "Consistent professional support",
-    ],
-    cta: "Explore 6-Month Rebalance",
-    signature: false,
   },
 ];
 
+/** Opens WhatsApp with the program already named in the message. */
+export const programEnquiryUrl = (group: ProgramGroup, program: Program) =>
+  `https://wa.me/${brand.phoneRaw}?text=${encodeURIComponent(
+    `Hi Go Rebalance, I'd like to enquire about the ${program.title} (${group.title}, ${program.price}).`,
+  )}`;
+
+/**
+ * The discovery call is free as a launch offer. While `free` is true the
+ * consultation form has no payment step; set it to false to bring it back.
+ */
+export const discoveryCall = {
+  free: true as boolean,
+  originalPrice: "₹299",
+  title: "Not sure which program is right for you?",
+  body: "Every person's health needs are different. Let's understand your health history, reports and goals before choosing a suitable program.",
+  cta: "Book Free Discovery Call",
+};
+
 export const programsCopy = {
-  eyebrow: "STRUCTURED PATHWAYS",
+  eyebrow: "PROGRAMS",
   title: "Find the Right *Support* for You",
-  subtitle:
-    "From a focused consultation to longer-term personalised nutrition support, choose the level of guidance that fits your needs.",
-  pointsLabel: "Key highlights",
-  selectHint: "Choose it when you book",
+  subtitle: "Two areas of care. Choose the level of support that fits your needs.",
 };
 
 /* ------------------------------------------------------ why go rebalance */
@@ -1073,8 +1188,8 @@ export const journeySteps = [
     body: "Receive tailored professional advice on the support format best suited to your unique requirements.",
   },
   {
-    title: "Discuss Program & Pricing Privately",
-    body: "Review complete program details, logistics, and investment privately during your discovery call.",
+    title: "Discuss Your Program",
+    body: "Go through the program details, logistics and fees together during your discovery call.",
   },
   {
     title: "Client Decides",
@@ -1134,103 +1249,6 @@ export const professionalDisclaimer =
 
 /* ------------------------------------------------------- programs page */
 /**
- * The full inclusion lists, which stay off the homepage cards and live here.
- *
- * The 21-Day Gut Reset is never called a detox or a cleanse and never promises
- * to heal a gut in 21 days. The 6-Month program states no number of
- * consultations, because the practice has not settled one.
- */
-export const programDetails = [
-  {
-    id: "single",
-    duration: "One-time session",
-    title: "Single Consultation",
-    intro:
-      "Designed for someone who wants professional guidance on a specific nutrition concern without committing to a longer program.",
-    includes: [
-      "Health, nutrition & lifestyle assessment",
-      "Review of relevant reports, where appropriate",
-      "One-to-one nutrition consultation",
-      "Personalised nutrition recommendations",
-      "Guidance on practical next steps",
-      "Supplement guidance, where appropriate",
-    ],
-    bestFor:
-      "Someone looking for professional nutrition guidance, a second look at their current approach, or clarity about their next steps.",
-    signature: false,
-  },
-  {
-    id: "gut-reset",
-    duration: "21 days",
-    title: "21-Day Gut Reset",
-    intro:
-      "A focused starting point for people who want to better understand their digestive health and build supportive food and lifestyle habits.",
-    includes: [
-      "Gut health & symptom assessment",
-      "Review of food and lifestyle patterns",
-      "Personalised gut-supportive nutrition guidance",
-      "Meal and food guidance",
-      "Lifestyle recommendations",
-      "Supplement guidance where appropriate",
-      "Progress review during the program",
-      "Support throughout the 21-day journey",
-    ],
-    bestFor: "",
-    signature: false,
-  },
-  {
-    id: "rebalance-3",
-    duration: "12 weeks",
-    title: "3-Month Rebalance Program",
-    intro:
-      "This is the heart of Go Rebalance. A structured 12-week personalised nutrition journey designed for people who need more than a one-time plan.",
-    includes: [
-      "Comprehensive health & symptom assessment",
-      "Review of relevant blood work and health reports",
-      "Personalised nutrition strategy",
-      "Individualised meal guidance",
-      "Supplement guidance where appropriate",
-      "12 weekly one-to-one consultations",
-      "Regular progress reviews",
-      "Nutrition plan adjustments as needed",
-      "WhatsApp support during working hours, Monday–Saturday",
-    ],
-    bestFor:
-      "People looking for structured ongoing support for gut health, weight and metabolic health, hormonal health or other nutrition-related goals.",
-    note: "Your plan. Your progress. Your support.",
-    signature: true,
-  },
-  {
-    id: "rebalance-6",
-    duration: "24 weeks / 6 months",
-    title: "6-Month Rebalance Program",
-    intro:
-      "Longer-term personalised nutrition support for people who may benefit from more time, continuity and gradual adjustment.",
-    includes: [
-      "Comprehensive health & symptom assessment",
-      "Review of relevant blood work and health reports",
-      "Personalised nutrition strategy",
-      "Individualised meal guidance",
-      "Supplement guidance where appropriate",
-      "Scheduled one-to-one follow-ups",
-      "Ongoing progress and symptom reviews",
-      "Nutrition plan adjustments",
-      "WhatsApp support during working hours, Monday–Saturday",
-    ],
-    bestFor: "",
-    note: "A longer journey, with support that evolves with you.",
-    signature: false,
-  },
-];
-
-export const programsPageCopy = {
-  eyebrow: "PROGRAMS",
-  title: "Find the Right *Support* for You",
-  subtitle:
-    "From a focused consultation to longer-term personalised nutrition support, choose the level of guidance that fits your needs.",
-};
-
-/**
  * How a program begins, on the Programs page.
  *
  * Three steps and no pricing: the practice asked for the line about fees
@@ -1261,21 +1279,10 @@ export const clientJourneyCopy = {
 };
 
 /* --------------------------------------------------------------- about */
-export const aboutHero = {
-  eyebrow: "FOUNDER & PRACTICE LEAD",
-  title: "My *Story*",
-  subtitle: `${briefBrand.founder} · ${briefBrand.founderRole}`,
-};
-
 /** The profile card beside the story. */
 export const aboutProfile = {
   name: briefBrand.founder,
   role: "Founder, Go Rebalance",
-  highlights: [
-    "Clinical Dietetics Training",
-    "Biotechnology Foundation",
-    "Advanced Gut Health (IIN)",
-  ],
   cta: `Work With ${briefBrand.founderShort}`,
 };
 
@@ -1331,14 +1338,5 @@ export const assessmentSuccessCopy = {
   detail:
     "This is where we'll understand your concerns and goals better and discuss the next step in your Go Rebalance journey.",
 };
-
-/** The program a visitor can express interest in, from the brief's field list. */
-export const programInterestOptions = [
-  "Not sure yet",
-  "Single Consultation",
-  "21-Day Gut Reset",
-  "3-Month Rebalance Program",
-  "6-Month Rebalance Program",
-];
 
 export const contactPreferenceOptions = ["WhatsApp", "Phone call", "Email"];

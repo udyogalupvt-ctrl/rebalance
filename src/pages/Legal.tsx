@@ -66,8 +66,7 @@ export function LegalPage({
           <h2 className="fs-h4 af-legal-heading">Contact</h2>
           <p className="af-legal-body">
             Questions about this page, or a request about your own data, can go to{" "}
-            <a href={`mailto:${brand.email}`}>{brand.email}</a> or {brand.phone}. The practice is
-            based in Kakinada, Andhra Pradesh.
+            <a href={`mailto:${brand.email}`}>{brand.email}</a> or {brand.phone}.
           </p>
         </section>
 

@@ -2,7 +2,6 @@ import { z } from "zod";
 
 /* ─── helpers ─── */
 const indianPhoneRegex = /^(?:\+?91[\s-]?)?(?:0[\s-]?)?[6789]\d{9}$/;
-const pincodeRegex = /^\d{6}$/;
 const isoDate = z.string().datetime({ offset: true });
 
 /* ─── Step 1 — Details ─── */
@@ -48,11 +47,10 @@ export const detailsSchema = z
         return digits.slice(-10);
       }),
 
-    addressLine: z
-      .string({ error: "Please enter your address." })
-      .trim()
-      .min(5, "Please enter your address.")
-      .max(200, "Address can be at most 200 characters."),
+    /* Only the city is asked for. The rest stays readable on older submissions. */
+    addressLine: z.string().optional(),
+    state: z.string().optional(),
+    pincode: z.string().optional(),
 
     city: z
       .string({ error: "Please enter your city." })
@@ -60,19 +58,8 @@ export const detailsSchema = z
       .min(2, "Please enter your city.")
       .max(60, "City can be at most 60 characters."),
 
-    state: z
-      .string({ error: "Please enter your state." })
-      .trim()
-      .min(2, "Please enter your state.")
-      .max(60, "State can be at most 60 characters."),
-
-    pincode: z
-      .string({ error: "Pincode should be 6 digits." })
-      .regex(pincodeRegex, "Pincode should be 6 digits."),
-
-    preferredMode: z.enum(["in_clinic_kakinada", "online"], {
-      error: "Please choose how you'd like to consult.",
-    }),
+    /* Every consultation is online now; "in_clinic_kakinada" exists on older records. */
+    preferredMode: z.enum(["in_clinic_kakinada", "online"]).default("online"),
 
     referralSource: z.string().trim().max(100).optional(),
     selectedSymptoms: z.array(z.string()).optional(),

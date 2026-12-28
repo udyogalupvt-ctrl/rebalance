@@ -1,13 +1,12 @@
 import React from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Clock, MapPin, Rocket, Video } from "lucide-react";
+import { ArrowRight, Clock, Rocket, Video } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/shared/PageHero";
 import { MetaChip } from "@/components/shared/MetaChip";
 import { Reveal } from "@/components/shared/Reveal";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
-import { ClinicLocationsFull } from "@/components/contact/ClinicLocationsFull";
 import { BriefFaq } from "@/components/home/BriefFaq";
 import { FinalCta } from "@/components/home/FinalCta";
 import { brand, briefBrand, contactCopy } from "@/data/content";
@@ -19,7 +18,7 @@ const CONTACT_FAQ_IDS = ["online", "after-assessment", "whatsapp", "who-can-join
 /**
  * Contact — set to the practice's contact reference: the direct channels, a
  * direct message, and a way straight into the consultation form for anybody
- * who already knows they want to begin. The map of Kakinada follows.
+ * who already knows they want to begin.
  */
 const Contact = () => {
   return (
@@ -40,7 +39,6 @@ const Contact = () => {
           image={{ ...PAGE_PANELS.contact, width: 1200, height: 900 }}
         >
           <MetaChip icon={Video} label="1-on-1 Online Consultations" />
-          <MetaChip icon={MapPin} label="Kakinada, Andhra Pradesh" />
           <MetaChip icon={Clock} label={brand.hours} />
         </PageHero>
 
@@ -85,8 +83,6 @@ const Contact = () => {
             </Reveal>
           </div>
         </section>
-
-        <ClinicLocationsFull />
 
         <BriefFaq ids={CONTACT_FAQ_IDS} bg="alt" />
 

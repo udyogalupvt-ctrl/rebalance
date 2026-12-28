@@ -338,7 +338,7 @@ export function Header({ overHero = true }: HeaderProps = {}) {
                 >
                   +91 93904 14536
                 </a>
-                <p className="fs-micro text-on-dark-faint">Kakinada, Andhra Pradesh</p>
+                <p className="fs-micro text-on-dark-faint">Mon – Sat, 10 AM – 6 PM</p>
               </div>
             </motion.div>
           </motion.div>

@@ -1,10 +1,10 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { Sun, Moon, LogOut, Phone, MapPin, Info } from "lucide-react";
+import { Sun, Moon, LogOut, Phone, Info } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Logo } from "@/components/ui/Logo";
 import { useTheme } from "@/components/shared/ThemeProvider";
-import { brand, locations } from "@/data/content";
+import { brand } from "@/data/content";
 
 /**
  * Minimal chrome for the assessment flow.
@@ -95,16 +95,7 @@ export function AssessmentFooter() {
               <Phone className="w-4 h-4 text-accent-contrast shrink-0" aria-hidden="true" />
               {brand.phone}
             </a>
-            <div className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-accent-contrast shrink-0 mt-1" aria-hidden="true" />
-              <ul className="list-none p-0 m-0 flex flex-col gap-1">
-                {locations.map((loc) => (
-                  <li key={loc.label} className="fs-micro">
-                    {loc.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p className="fs-micro">Online consultations across India · {brand.hours}</p>
           </div>
         </div>
 

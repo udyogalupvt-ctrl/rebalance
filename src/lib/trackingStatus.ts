@@ -2,7 +2,7 @@ import { doc, setDoc, deleteDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
 export type TrackingStatus = "new" | "in_review" | "completed";
-export type TrackingVerification = "pending" | "verified" | "not_verified";
+export type TrackingVerification = "pending" | "verified" | "not_verified" | "not_required";
 
 export type TrackingPatch = {
   status?: TrackingStatus;

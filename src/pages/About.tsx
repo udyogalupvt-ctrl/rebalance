@@ -1,17 +1,8 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  BadgeCheck,
-  GraduationCap,
-  Microscope,
-  Stethoscope,
-  Video,
-} from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHero } from "@/components/shared/PageHero";
-import { MetaChip } from "@/components/shared/MetaChip";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
@@ -19,7 +10,6 @@ import { CardRail } from "@/components/shared/CardRail";
 import { Credentials } from "@/components/home/Credentials";
 import { FinalCta } from "@/components/home/FinalCta";
 import {
-  aboutHero,
   aboutProfile,
   aboutCredentialsCopy,
   aboutCta,
@@ -29,9 +19,6 @@ import {
   whyGoRebalanceCopy,
   briefBrand,
 } from "@/data/content";
-import { PAGE_BACKDROPS } from "@/data/images";
-
-const HIGHLIGHT_ICONS = [Stethoscope, GraduationCap, Microscope];
 
 function renderTitle(text: string) {
   return text.split(/(\*[^*]+\*)/g).map((part, i) =>
@@ -62,25 +49,8 @@ export default function AboutPage() {
     <>
       <Header overHero={false} />
       <main>
-        <PageHero
-          variant="plain"
-          align="center"
-          backdrop={PAGE_BACKDROPS.about}
-          eyebrow={aboutHero.eyebrow}
-          title={aboutHero.title}
-          subtitle={aboutHero.subtitle}
-          breadcrumb={[
-            { label: "Home", href: "/" },
-            { label: "About", href: "/about" },
-          ]}
-        >
-          <MetaChip icon={Stethoscope} label="Clinical Dietetics Training" />
-          <MetaChip icon={Microscope} label="Advanced Gut Health (IIN)" />
-          <MetaChip icon={Video} label="1-on-1 Online Consultations" />
-        </PageHero>
-
         {/* ---- profile + story ---- */}
-        <SectionWrapper id="story" bg="base" labelledBy="story-heading">
+        <SectionWrapper id="story" bg="base" labelledBy="story-heading" sticky className="page-top">
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5 lg:sticky lg:top-[112px] lg:self-start">
               <aside
@@ -116,25 +86,6 @@ export default function AboutPage() {
                     {briefBrand.founderRole}
                   </p>
 
-                  <ul className="m-0 mt-6 flex list-none flex-col gap-3 border-t border-border p-0 pt-6">
-                    {aboutProfile.highlights.map((item, i) => {
-                      const Icon = HIGHLIGHT_ICONS[i] ?? GraduationCap;
-                      return (
-                        <li key={item} className="flex items-center gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="grid h-9 w-9 shrink-0 place-items-center rounded-[11px] bg-primary-soft"
-                          >
-                            <Icon className="h-[17px] w-[17px] text-primary" />
-                          </span>
-                          <span className="font-jakarta text-[14.5px] font-medium text-text">
-                            {item}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-
                   <Link
                     to="/assessment"
                     className="press group mt-7 inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-pill bg-accent-strong px-7 font-semibold text-on-accent shadow-[0_10px_26px_rgba(var(--accent-rgb),0.24)]"
@@ -149,9 +100,12 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <Reveal>
                 <p className="fs-eyebrow mb-5 text-primary-contrast">{myStory.eyebrow}</p>
-                <h2 id="story-heading" className="fs-h2 mb-8 text-text">
+                <h1
+                  id="story-heading"
+                  className="mb-7 font-fraunces text-[clamp(1.4rem,2.2vw,1.75rem)] font-medium leading-[1.3] text-text"
+                >
                   {renderTitle(myStory.title)}
-                </h2>
+                </h1>
               </Reveal>
 
               {myStory.paragraphs.map((para, i) => (

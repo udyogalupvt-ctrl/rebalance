@@ -13,7 +13,7 @@ import {
   Loader2,
   Check,
 } from "lucide-react";
-import { useAssessment } from "@/context/AssessmentContext";
+import { FORM_STAGE_COUNT, useAssessment } from "@/context/AssessmentContext";
 import { healthSchema, type Health } from "@/schemas/assessment";
 import { FormField, NumberInput, TextArea, RadioPills } from "@/components/assessment/fields";
 
@@ -173,7 +173,7 @@ export default function StepHealth() {
         {/* The step counter lives in <StepProgress> now — it was
             printing the step number twice on phones, once in the progress bar
             and once here. */}
-        <span className="sr-only">Step 2 of 5</span>
+        <span className="sr-only">Step 2 of {FORM_STAGE_COUNT}</span>
         <h2 className="af-title">Tell us what's been going on.</h2>
         <p className="af-subtitle">
           The more detail you give here, the more precise your plan will be. Write in your own words

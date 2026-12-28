@@ -1,19 +1,16 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useForm, Controller, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Building2, Video, ArrowRight, Lock, Info } from "lucide-react";
+import { ArrowRight, Lock, Info } from "lucide-react";
 import { detailsSchema, type Details } from "@/schemas/assessment";
 import { assessmentFormCopy } from "@/data/content";
-import { useAssessment } from "@/context/AssessmentContext";
+import { FORM_STAGE_COUNT, useAssessment } from "@/context/AssessmentContext";
 import {
   FormField,
   TextInput,
   NumberInput,
-  TextArea,
   PhoneInput,
   SelectField,
-  RadioCards,
-  type RadioCardOption,
 } from "@/components/assessment/fields";
 
 /**
@@ -28,11 +25,7 @@ interface DetailsFormValues {
   gender: "female" | "male" | "other" | "prefer_not_to_say";
   email: string;
   phone: string;
-  addressLine: string;
   city: string;
-  state: string;
-  pincode: string;
-  preferredMode: "in_clinic_kakinada" | "online";
   referralSource?: string | undefined;
   selectedSymptoms?: string[] | undefined;
   programInterest?: string | undefined;
@@ -44,21 +37,6 @@ const GENDER_OPTIONS = [
   { value: "male", label: "Male" },
   { value: "other", label: "Other" },
   { value: "prefer_not_to_say", label: "Prefer not to say" },
-];
-
-const CONSULTATION_OPTIONS: RadioCardOption[] = [
-  {
-    value: "in_clinic_kakinada",
-    title: "In-clinic, Kakinada",
-    description: "Consultation at the Kakinada, Andhra Pradesh clinic",
-    icon: Building2,
-  },
-  {
-    value: "online",
-    title: "Online consultation",
-    description: "Video consultation, anywhere in India",
-    icon: Video,
-  },
 ];
 
 const REFERRAL_OPTIONS = [
@@ -90,7 +68,6 @@ export default function StepDetails() {
     setValue,
     setFocus,
     getValues,
-    trigger,
     watch,
   } = useForm<DetailsFormValues>({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -105,13 +82,7 @@ export default function StepDetails() {
         (undefined as unknown as DetailsFormValues["gender"]),
       email: (data.details.email as string) ?? "",
       phone: (data.details.phone as string) ?? "",
-      addressLine: (data.details.addressLine as string) ?? "",
       city: (data.details.city as string) ?? "",
-      state: (data.details.state as string) ?? "",
-      pincode: (data.details.pincode as string) ?? "",
-      preferredMode:
-        (data.details.preferredMode as DetailsFormValues["preferredMode"] | undefined) ??
-        (undefined as unknown as DetailsFormValues["preferredMode"]),
       referralSource: (data.details.referralSource as string) ?? "",
     },
   });
@@ -135,15 +106,13 @@ export default function StepDetails() {
     }
   }, [getValues, setValue]);
 
-  const normalisePincode = useCallback(() => {
-    const val = getValues("pincode");
-    if (val) setValue("pincode", val.replace(/\D/g, ""));
-  }, [getValues, setValue]);
-
   /* ─── Submit handler ─── */
   const onSubmit = useCallback(
     async (formData: DetailsFormValues) => {
-      updateSection("details", formData as unknown as Partial<Details>);
+      updateSection("details", {
+        ...formData,
+        preferredMode: "online",
+      } as unknown as Partial<Details>);
       await markStepComplete("details");
       goToStep("health");
     },
@@ -196,7 +165,6 @@ export default function StepDetails() {
   const fullNameReg = register("fullName", { onBlur: normaliseFullName });
   const emailReg = register("email", { onBlur: normaliseEmail });
   const phoneReg = register("phone", { onBlur: normalisePhone });
-  const pincodeReg = register("pincode", { onBlur: normalisePincode });
 
   return (
     <>
@@ -205,7 +173,7 @@ export default function StepDetails() {
         {/* The step counter lives in <StepProgress> now — it was
             printing the step number twice on phones, once in the progress bar
             and once here. */}
-        <span className="sr-only">Step 1 of 5</span>
+        <span className="sr-only">Step 1 of {FORM_STAGE_COUNT}</span>
         <h2 className="af-title">Let's start with you.</h2>
         <p className="af-subtitle">
           Basic details so we know who we're speaking with and how to reach you. This takes about
@@ -365,26 +333,7 @@ export default function StepDetails() {
         {/* ── Where you are ── */}
         <h3 className="af-group-heading">Where you are</h3>
 
-        <FormField
-          label="Address"
-          htmlFor="addressLine"
-          required
-          error={errors.addressLine?.message}
-          errorId="addressLine-error"
-        >
-          <TextArea
-            id="addressLine"
-            placeholder="Street address, area or locality"
-            autoComplete="street-address"
-            enterKeyHint="next"
-            short
-            hasError={!!errors.addressLine}
-            describedBy={errors.addressLine ? "addressLine-error" : undefined}
-            {...register("addressLine")}
-          />
-        </FormField>
-
-        <div className="af-row">
+        <div className="af-half">
           <FormField
             label="City"
             htmlFor="city"
@@ -394,7 +343,7 @@ export default function StepDetails() {
           >
             <TextInput
               id="city"
-              placeholder="e.g. Kakinada"
+              placeholder="Your city"
               autoComplete="address-level2"
               enterKeyHint="next"
               hasError={!!errors.city}
@@ -402,77 +351,7 @@ export default function StepDetails() {
               {...register("city")}
             />
           </FormField>
-
-          <FormField
-            label="State"
-            htmlFor="state"
-            required
-            error={errors.state?.message}
-            errorId="state-error"
-          >
-            <TextInput
-              id="state"
-              placeholder="e.g. Andhra Pradesh"
-              autoComplete="address-level1"
-              enterKeyHint="next"
-              hasError={!!errors.state}
-              describedBy={errors.state ? "state-error" : undefined}
-              {...register("state")}
-            />
-          </FormField>
         </div>
-
-        <div className="af-half">
-          <FormField
-            label="Pincode"
-            htmlFor="pincode"
-            required
-            error={errors.pincode?.message}
-            errorId="pincode-error"
-          >
-            <TextInput
-              id="pincode"
-              inputMode="numeric"
-              placeholder="500001"
-              autoComplete="postal-code"
-              enterKeyHint="next"
-              maxLength={6}
-              hasError={!!errors.pincode}
-              describedBy={errors.pincode ? "pincode-error" : undefined}
-              {...pincodeReg}
-            />
-          </FormField>
-        </div>
-
-        {/* ── Your consultation ── */}
-        <h3 className="af-group-heading">Your consultation</h3>
-
-        <FormField
-          label="Preferred mode of consultation"
-          htmlFor="preferredMode"
-          required
-          error={errors.preferredMode?.message}
-          errorId="preferredMode-error"
-        >
-          <Controller
-            name="preferredMode"
-            control={control}
-            render={({ field }) => (
-              <RadioCards
-                name="preferredMode"
-                options={CONSULTATION_OPTIONS}
-                value={field.value}
-                onChange={(val) => {
-                  field.onChange(val);
-                  // Trigger validation after selection
-                  trigger("preferredMode");
-                }}
-                hasError={!!errors.preferredMode}
-                describedBy={errors.preferredMode ? "preferredMode-error" : undefined}
-              />
-            )}
-          />
-        </FormField>
 
         <FormField label="How did you hear about us?" htmlFor="referralSource">
           <Controller

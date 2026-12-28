@@ -15,6 +15,7 @@ import {
   Loader2,
   AlertTriangle,
 } from "lucide-react";
+import { discoveryCall } from "@/data/content";
 import { useAssessment } from "@/context/AssessmentContext";
 import { format } from "date-fns";
 import { type AssessmentStep } from "@/context/AssessmentContext";
@@ -163,14 +164,7 @@ export default function StepReview() {
                 <ReviewRow label="Gender" value={data.details.gender} />
                 <ReviewRow label="Phone" value={data.details.phone} />
                 <ReviewRow label="Email" value={data.details.email} />
-                <ReviewRow label="Address" value={data.details.addressLine} isLong />
                 <ReviewRow label="City" value={data.details.city} />
-                <ReviewRow label="State" value={data.details.state} />
-                <ReviewRow label="Pincode" value={data.details.pincode} />
-                <ReviewRow
-                  label="Preferred Mode"
-                  value={data.details.preferredMode?.replace(/_/g, " ")}
-                />
                 <ReviewRow label="Referral" value={data.details.referralSource} />
               </div>
             </div>
@@ -453,77 +447,79 @@ export default function StepReview() {
         </Collapsible.Root>
 
         {/* ─── Payment (last, as in the form) ─── */}
-        <Collapsible.Root
-          className="af-review-card"
-          open={!!openSections["payment"]}
-          onOpenChange={() => toggleSection("payment")}
-        >
-          <Collapsible.Trigger asChild>
-            <div className="af-review-header">
-              <div className="af-review-header-left">
-                <div className="af-review-icon-box">
-                  <Receipt />
-                </div>
-                <div>
-                  <div className="af-review-title">Discovery Call payment</div>
-                  <div className="af-review-summary">Screenshot uploaded</div>
-                </div>
-              </div>
-              <div className="af-review-header-right">
-                <button
-                  type="button"
-                  className="af-review-edit-btn"
-                  onClick={(e) => handleEdit(e, "payment")}
-                >
-                  <Pencil /> Edit
-                </button>
-                <div
-                  className={`af-review-chevron-box ${openSections["payment"] ? "af-review-chevron-box--open" : ""}`}
-                >
-                  <ChevronDown />
-                </div>
-              </div>
-            </div>
-          </Collapsible.Trigger>
-          <Collapsible.Content
-            className="af-review-content"
-            style={{ overflow: "hidden", transition: "height 340ms ease" }}
+        {!discoveryCall.free && (
+          <Collapsible.Root
+            className="af-review-card"
+            open={!!openSections["payment"]}
+            onOpenChange={() => toggleSection("payment")}
           >
-            <div className="af-review-content-inner">
-              <div className="af-review-divider" />
-              <div style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}>
-                {data.payment.screenshotUrl && (
-                  <img
-                    src={data.payment.screenshotUrl}
-                    alt="Payment screenshot"
-                    className="af-review-payment-thumb"
-                    onClick={() => window.open(data.payment.screenshotUrl, "_blank")}
-                  />
-                )}
-                <div className="af-dl">
-                  <div>
-                    <div className="af-dt">Upload Time</div>
-                    <div className="af-dd">
-                      {data.payment.uploadedAt
-                        ? format(new Date(data.payment.uploadedAt), "PPP p")
-                        : "Unknown"}
-                    </div>
+            <Collapsible.Trigger asChild>
+              <div className="af-review-header">
+                <div className="af-review-header-left">
+                  <div className="af-review-icon-box">
+                    <Receipt />
                   </div>
                   <div>
-                    <div className="af-dt">Status</div>
-                    <div className="af-review-payment-chip">Pending verification</div>
+                    <div className="af-review-title">Discovery Call payment</div>
+                    <div className="af-review-summary">Screenshot uploaded</div>
                   </div>
-                  {data.payment.transactionRef && (
-                    <div>
-                      <div className="af-dt">Transaction Ref</div>
-                      <div className="af-dd">{data.payment.transactionRef}</div>
-                    </div>
-                  )}
+                </div>
+                <div className="af-review-header-right">
+                  <button
+                    type="button"
+                    className="af-review-edit-btn"
+                    onClick={(e) => handleEdit(e, "payment")}
+                  >
+                    <Pencil /> Edit
+                  </button>
+                  <div
+                    className={`af-review-chevron-box ${openSections["payment"] ? "af-review-chevron-box--open" : ""}`}
+                  >
+                    <ChevronDown />
+                  </div>
                 </div>
               </div>
-            </div>
-          </Collapsible.Content>
-        </Collapsible.Root>
+            </Collapsible.Trigger>
+            <Collapsible.Content
+              className="af-review-content"
+              style={{ overflow: "hidden", transition: "height 340ms ease" }}
+            >
+              <div className="af-review-content-inner">
+                <div className="af-review-divider" />
+                <div style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}>
+                  {data.payment.screenshotUrl && (
+                    <img
+                      src={data.payment.screenshotUrl}
+                      alt="Payment screenshot"
+                      className="af-review-payment-thumb"
+                      onClick={() => window.open(data.payment.screenshotUrl, "_blank")}
+                    />
+                  )}
+                  <div className="af-dl">
+                    <div>
+                      <div className="af-dt">Upload Time</div>
+                      <div className="af-dd">
+                        {data.payment.uploadedAt
+                          ? format(new Date(data.payment.uploadedAt), "PPP p")
+                          : "Unknown"}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="af-dt">Status</div>
+                      <div className="af-review-payment-chip">Pending verification</div>
+                    </div>
+                    {data.payment.transactionRef && (
+                      <div>
+                        <div className="af-dt">Transaction Ref</div>
+                        <div className="af-dd">{data.payment.transactionRef}</div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </Collapsible.Content>
+          </Collapsible.Root>
+        )}
       </div>
 
       {/* ─── Consent Card ─── */}
@@ -673,7 +669,7 @@ export default function StepReview() {
           <button
             type="button"
             className="af-back-btn"
-            onClick={() => goToStep("payment")}
+            onClick={() => goToStep(discoveryCall.free ? "nutrition" : "payment")}
             disabled={isSubmitting}
           >
             <ArrowLeft aria-hidden="true" />

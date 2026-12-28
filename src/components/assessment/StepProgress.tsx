@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Check, ClipboardList, HeartPulse, PhoneCall, Salad, Sunrise } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { discoveryCall } from "@/data/content";
 import type { AssessmentStep } from "@/context/AssessmentContext";
 
 /**
@@ -13,7 +14,7 @@ import type { AssessmentStep } from "@/context/AssessmentContext";
  * visitor fills in, and counting them would make the form look longer than it
  * is at exactly the moment someone is deciding whether to start it.
  */
-const STAGES: { key: AssessmentStep; label: string; hint: string; icon: LucideIcon }[] = [
+const ALL_STAGES: { key: AssessmentStep; label: string; hint: string; icon: LucideIcon }[] = [
   {
     key: "details",
     label: "About you",
@@ -40,6 +41,9 @@ const STAGES: { key: AssessmentStep; label: string; hint: string; icon: LucideIc
     icon: PhoneCall,
   },
 ];
+
+/** No payment stage while the discovery call is free. */
+const STAGES = ALL_STAGES.filter((s) => s.key !== "payment" || !discoveryCall.free);
 
 type State = "done" | "current" | "todo";
 

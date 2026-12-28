@@ -44,7 +44,7 @@ type StatusDoc = {
   firstName?: string;
   phoneLast4?: string;
   status?: "new" | "in_review" | "completed";
-  verificationStatus?: "pending" | "verified" | "not_verified";
+  verificationStatus?: "pending" | "verified" | "not_verified" | "not_required";
   submittedAt?: unknown;
   updatedAt?: unknown;
 };
@@ -232,6 +232,8 @@ export default function TrackPage({ initialRef = "" }: { initialRef?: string }) 
     if (d.status === "completed") return 3;
     if (d.status === "in_review") return 2;
     if (d.verificationStatus === "verified") return 1;
+    // Free discovery call: the payment step is not shown, so it is already behind.
+    if (d.verificationStatus === "not_required") return 1;
     return 0;
   };
 
@@ -331,7 +333,8 @@ export default function TrackPage({ initialRef = "" }: { initialRef?: string }) 
                   })()}
                 </p>
               </div>
-              {result.doc.verificationStatus === "not_verified" ? (
+              {result.doc.verificationStatus === "not_required" ? null : result.doc
+                  .verificationStatus === "not_verified" ? (
                 <span className="af-pay-chip af-pay-chip--unverified">
                   <XCircle size={13} /> Payment needs attention
                 </span>
@@ -358,6 +361,8 @@ export default function TrackPage({ initialRef = "" }: { initialRef?: string }) 
 
             <ol className="af-track-steps">
               {STEPS.map((s, i) => {
+                if (s.key === "payment" && result.doc.verificationStatus === "not_required")
+                  return null;
                 const stage = stageOf(result.doc);
                 const state = i < stage ? "done" : i === stage ? "current" : "todo";
                 return (

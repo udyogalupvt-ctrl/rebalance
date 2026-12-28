@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, Copy, Check, MessageCircle, Info, Search } from "lucide-react";
 import { useAssessment } from "@/context/AssessmentContext";
-import { brand, assessmentSuccessCopy } from "@/data/content";
+import { brand, assessmentSuccessCopy, discoveryCall } from "@/data/content";
 
 export default function StepComplete() {
   const { data, lastSubmissionId } = useAssessment();
@@ -77,10 +77,15 @@ export default function StepComplete() {
         <div className="af-what-next-row">
           <div className="af-what-next-number">1</div>
           <div>
-            <div className="af-what-next-title">Your Discovery Call payment is verified</div>
+            <div className="af-what-next-title">
+              {discoveryCall.free
+                ? "Your form reaches us"
+                : "Your Discovery Call payment is verified"}
+            </div>
             <div className="af-what-next-desc">
-              We confirm the screenshot against our records. If anything&rsquo;s unclear,
-              we&rsquo;ll message you.
+              {discoveryCall.free
+                ? "Your discovery call is free, so there is nothing to pay."
+                : "We confirm the screenshot against our records. If anything’s unclear, we’ll message you."}
             </div>
           </div>
         </div>

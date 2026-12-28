@@ -165,7 +165,7 @@ export function AssessmentCTA({ title, subtitle, className }: AssessmentCTAProps
 
         <Reveal delay={0.3}>
           <p className="mx-auto mt-8 max-w-[520px] text-[13px] leading-[1.5] text-on-dark-faint">
-            Discovery Call fee applies · Secure UPI payment · 1-on-1 online consultations
+            Free discovery call (launch offer) · 1-on-1 online consultations
           </p>
         </Reveal>
       </div>

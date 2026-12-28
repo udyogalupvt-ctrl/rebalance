@@ -35,7 +35,7 @@ import { FinalCta } from "@/components/home/FinalCta";
  */
 export const Route = createFileRoute("/")({
   head: () => ({
-    title: "Go Rebalance | Rebalance From Within — Personalised Nutrition",
+    title: "Go Rebalance | Balance From Within — Personalised Nutrition",
     meta: [
       {
         name: "description",

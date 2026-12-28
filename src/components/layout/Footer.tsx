@@ -12,9 +12,8 @@ import {
 } from "lucide-react";
 import {
   brand,
-  locations,
   navLinks,
-  programs,
+  programGroups,
   socials,
   legalLinks,
   professionalDisclaimer,
@@ -268,20 +267,20 @@ export function Footer() {
             <Reveal delay={0.16}>
               <FooterNav title="PROGRAMS" label="Programs">
                 <ul className="list-none p-0 m-0">
-                  {/* The four levels of support, each linking to its own
-                      place on the Programs page. */}
-                  {programs.map((program) => (
-                    <li key={program.id}>
-                      <Link
-                        to="/programs"
-                        hash={program.id}
-                        className="group relative flex items-center min-h-[44px] w-fit py-0 text-[14px] sm:text-[14.5px] leading-[1.5] text-on-dark-muted transition-all duration-250 hover:text-accent-contrast hover:translate-x-1.25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-[3px]"
-                      >
-                        <span className="absolute left-[-14px] top-1/2 -translate-y-1/2 w-2 h-[1.5px] bg-accent origin-left scale-x-0 transition-transform duration-250 group-hover:scale-x-100" />
-                        {program.title}
-                      </Link>
-                    </li>
-                  ))}
+                  {programGroups
+                    .flatMap((group) => group.programs)
+                    .map((program) => (
+                      <li key={program.id}>
+                        <Link
+                          to="/programs"
+                          hash={program.id}
+                          className="group relative flex items-center min-h-[44px] w-fit py-0 text-[14px] sm:text-[14.5px] leading-[1.5] text-on-dark-muted transition-all duration-250 hover:text-accent-contrast hover:translate-x-1.25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-[3px]"
+                        >
+                          <span className="absolute left-[-14px] top-1/2 -translate-y-1/2 w-2 h-[1.5px] bg-accent origin-left scale-x-0 transition-transform duration-250 group-hover:scale-x-100" />
+                          {program.title}
+                        </Link>
+                      </li>
+                    ))}
                 </ul>
               </FooterNav>
             </Reveal>
@@ -325,68 +324,6 @@ export function Footer() {
                     {brand.email}
                   </a>
                 </div>
-
-                {/* Locations */}
-                <div className="flex gap-3 items-start">
-                  <MapPin
-                    className="w-[18px] h-[18px] text-on-dark-accent mt-0.5 flex-shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div className="flex flex-col gap-3">
-                    {locations.map((loc, idx) => (
-                      <div key={idx} className="flex flex-col">
-                        <span className="text-[14.5px] leading-[1.6] text-on-dark-muted">
-                          {loc.label}
-                        </span>
-                        <span className="text-[12.5px] text-on-dark-faint">{loc.note}</span>
-                        <a
-                          href={loc.mapDirectionsUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-on-dark-accent transition-colors hover:text-on-dark"
-                        >
-                          Get directions
-                          <ArrowRight className="h-[13px] w-[13px]" aria-hidden="true" />
-                        </a>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/*
-                  The map, on every page rather than only on Contact.
-                  
-                  A clinic that takes in-person consultations is judged partly
-                  on whether a visitor can tell it is a real place in a real
-                  town. The footer is on every page, so this is where it does
-                  the most work. `loading="lazy"` keeps the Google embed off
-                  the critical path — it is at the foot of the document and
-                  nobody is waiting for it.
-                */}
-                {/*
-                  Desktop only, for two reasons.
-
-                  It is 180px of a footer that appears on every page, and on a
-                  phone that is a real cost for something most people will not
-                  use — the "Get directions" link above hands off to the maps
-                  app they already have, which is what somebody on a phone
-                  actually wants.
-
-                  It also traps the scroll. A full-width Google embed under a
-                  thumb swallows the vertical drag and the page stops moving,
-                  which reads as the site having frozen.
-                */}
-                {locations[0] && (
-                  <figure className="m-0 mt-1 hidden overflow-hidden rounded-[18px] border border-on-dark-border md:block">
-                    <iframe
-                      src={locations[0].mapEmbedUrl}
-                      title={`Map of ${locations[0].label}`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="block h-[160px] w-full max-w-[300px] border-0 grayscale-[0.25]"
-                    />
-                  </figure>
-                )}
 
                 {/* Online */}
                 <div className="flex gap-3 items-start">
@@ -503,26 +440,6 @@ export function Footer() {
                 name: brand.practitioner,
               },
             },
-            ...locations.map((loc) => ({
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              name: `GoRebalance - ${loc.city}`,
-              parentOrganization: {
-                "@type": "Organization",
-                name: "GoRebalance",
-              },
-              image: "https://gorebalance.in/og-image.jpg",
-              telephone: brand.phone,
-              email: brand.email,
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: loc.city,
-                addressRegion: loc.state,
-                addressCountry: "IN",
-              },
-              openingHours: "Mo-Sa 10:00-19:00",
-              medicalSpecialty: "Nutrition",
-            })),
           ]),
         }}
       />

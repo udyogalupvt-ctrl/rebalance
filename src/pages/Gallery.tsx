@@ -25,7 +25,7 @@ export default function Gallery() {
           align="left"
           eyebrow="GALLERY"
           title="Inside the *practice*."
-          subtitle="The clinics, the consultations, the plans and the food that goes into them — at our Kakinada clinic."
+          subtitle="The clinics, the consultations, the plans and the food that goes into them."
           breadcrumb={breadcrumb}
           image={{
             src: "https://images.unsplash.com/photo-1556912999-8cd7c2582a5e?auto=format&fit=crop&q=75&w=1200",
@@ -36,7 +36,6 @@ export default function Gallery() {
         >
           <div className="flex flex-wrap gap-3">
             <MetaChip icon={Images} label="40+ Moments" />
-            <MetaChip icon={MapPin} label="Kakinada Clinic" />
             <MetaChip icon={Camera} label="Clinic & Community" />
           </div>
         </PageHero>

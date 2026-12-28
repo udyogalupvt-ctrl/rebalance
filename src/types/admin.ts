@@ -23,7 +23,7 @@ export type AssessmentDocument = Partial<FullAssessment> & {
   reviewedAt: FirestoreDate | null;
   adminNotes: string;
   source: string;
-  verificationStatus: "pending" | "verified" | "not_verified";
+  verificationStatus: "pending" | "verified" | "not_verified" | "not_required";
 };
 
 /** A contact-form enquiry as stored in the `enquiries` collection. */
