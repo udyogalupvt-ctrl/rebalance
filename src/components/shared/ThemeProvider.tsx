@@ -1,5 +1,5 @@
 import * as React from "react";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
 
@@ -7,15 +7,23 @@ const ThemeProviderContext = createContext<
   { theme: Theme; setTheme: (theme: Theme) => void } | undefined
 >(undefined);
 
+/**
+ * The visitor's own choice, saved only when they use the switch. The old
+ * "theme" key is ignored: it also stored the phone's setting, so it would keep
+ * past visitors in dark mode without their having asked for it.
+ */
+const STORAGE_KEY = "gr_theme_choice";
+
+/** The site opens in light mode for everyone, whatever the device is set to. */
 function readInitialTheme(): Theme {
   if (typeof window === "undefined") return "light";
   try {
-    const saved = localStorage.getItem("theme");
+    const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "dark" || saved === "light") return saved;
   } catch {
     /* storage blocked */
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -28,34 +36,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.classList.remove("light", "dark");
     root.classList.add(theme);
     root.style.colorScheme = theme;
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {
-      /* storage blocked */
-    }
     // Enable colour transitions only after the first paint, so switching
     // themes animates but the initial load does not.
     const id = requestAnimationFrame(() => root.classList.add("theme-ready"));
     return () => cancelAnimationFrame(id);
   }, [theme]);
 
-  // Follow the OS while the user has not made an explicit choice.
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => {
-      try {
-        if (localStorage.getItem("theme")) return;
-      } catch {
-        /* storage blocked */
-      }
-      setThemeState(e.matches ? "dark" : "light");
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+  const setTheme = useCallback((next: Theme) => {
+    setThemeState(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      /* storage blocked */
+    }
   }, []);
 
   return (
-    <ThemeProviderContext.Provider value={{ theme, setTheme: setThemeState }}>
+    <ThemeProviderContext.Provider value={{ theme, setTheme }}>
       {children}
     </ThemeProviderContext.Provider>
   );
