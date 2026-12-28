@@ -37,7 +37,7 @@ import { ArrowUpRight, AtSign, Mail, MessageCircle, Phone } from "lucide-react";
 import { brand, contactCopy } from "@/data/content";
 
 /** The direct channels, in the order the practice's contact reference lists them. */
-const contactChannels = [
+const getContactChannels = () => [
   {
     id: "email",
     label: "Email",
@@ -175,7 +175,7 @@ export const EnquiryForm = () => {
           />
 
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
-            {contactChannels.map((channel) => (
+            {getContactChannels().map((channel) => (
               <li key={channel.id}>
                 <a
                   href={channel.href}
@@ -483,7 +483,7 @@ export const EnquiryForm = () => {
                         {error}
                         {error.includes("WhatsApp") && (
                           <a
-                            href="https://wa.me/919390414536"
+                            href={brand.whatsapp}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="underline ml-1 font-semibold"

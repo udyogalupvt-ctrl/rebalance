@@ -70,6 +70,8 @@ export const brand = {
   whatsapp:
     "https://wa.me/919390414536?text=Hi%20Go%20Rebalance%2C%20I%27d%20like%20to%20know%20more%20about%20your%20programs",
   hours: "Mon – Sat · 10:00 AM – 6:00 PM",
+  /** Empty: online only. The practice can set one in the admin panel. */
+  address: "",
 };
 
 export const locations = [
@@ -102,7 +104,14 @@ export const socials = [
   { label: "Instagram", href: brand.instagramUrl, icon: "Instagram" },
   { label: "Facebook", href: "", icon: "Facebook" },
   { label: "Youtube", href: "", icon: "Youtube" },
-  { label: "WhatsApp", href: brand.whatsapp, icon: "MessageCircle" },
+  {
+    label: "WhatsApp",
+    // Read when drawn: the number can be changed from the admin panel.
+    get href() {
+      return brand.whatsapp;
+    },
+    icon: "MessageCircle",
+  },
 ];
 
 export const legalLinks = [

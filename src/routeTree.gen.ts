@@ -23,6 +23,7 @@ import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as TreatmentsRouteImport } from './routes/treatments'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminContactRouteImport } from './routes/admin.contact'
 import { Route as AdminEnquiriesRouteImport } from './routes/admin.enquiries'
 import { Route as AdminGalleryRouteImport } from './routes/admin.gallery'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
@@ -103,6 +104,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminContactRoute = AdminContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminEnquiriesRoute = AdminEnquiriesRouteImport.update({
   id: '/enquiries',
   path: '/enquiries',
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/testimonials': typeof TestimonialsRoute
   '/track': typeof TrackRoute
   '/treatments': typeof TreatmentsRoute
+  '/admin/contact': typeof AdminContactRoute
   '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/gallery': typeof AdminGalleryRoute
   '/admin/leads': typeof AdminLeadsRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/testimonials': typeof TestimonialsRoute
   '/track': typeof TrackRoute
   '/treatments': typeof TreatmentsRoute
+  '/admin/contact': typeof AdminContactRoute
   '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/gallery': typeof AdminGalleryRoute
   '/admin/leads': typeof AdminLeadsRoute
@@ -213,6 +221,7 @@ export interface FileRoutesById {
   '/testimonials': typeof TestimonialsRoute
   '/track': typeof TrackRoute
   '/treatments': typeof TreatmentsRoute
+  '/admin/contact': typeof AdminContactRoute
   '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/gallery': typeof AdminGalleryRoute
   '/admin/leads': typeof AdminLeadsRoute
@@ -240,6 +249,7 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/track'
     | '/treatments'
+    | '/admin/contact'
     | '/admin/enquiries'
     | '/admin/gallery'
     | '/admin/leads'
@@ -264,6 +274,7 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/track'
     | '/treatments'
+    | '/admin/contact'
     | '/admin/enquiries'
     | '/admin/gallery'
     | '/admin/leads'
@@ -289,6 +300,7 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/track'
     | '/treatments'
+    | '/admin/contact'
     | '/admin/enquiries'
     | '/admin/gallery'
     | '/admin/leads'
@@ -417,6 +429,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/contact': {
+      id: '/admin/contact'
+      path: '/contact'
+      fullPath: '/admin/contact'
+      preLoaderRoute: typeof AdminContactRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/enquiries': {
       id: '/admin/enquiries'
       path: '/enquiries'
@@ -484,6 +503,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminContactRoute: typeof AdminContactRoute
   AdminEnquiriesRoute: typeof AdminEnquiriesRoute
   AdminGalleryRoute: typeof AdminGalleryRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
@@ -497,6 +517,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminContactRoute: AdminContactRoute,
   AdminEnquiriesRoute: AdminEnquiriesRoute,
   AdminGalleryRoute: AdminGalleryRoute,
   AdminLeadsRoute: AdminLeadsRoute,

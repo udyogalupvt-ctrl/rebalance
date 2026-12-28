@@ -333,6 +333,9 @@ export function Footer() {
                   />
                   <span className="text-[14.5px] leading-[1.6] text-on-dark-muted">
                     Online consultations across India
+                    {brand.address && (
+                      <span className="mt-1 block whitespace-pre-line">{brand.address}</span>
+                    )}
                   </span>
                 </div>
 

@@ -75,7 +75,7 @@ export const BUILT_IN_TEMPLATES: MessageTemplate[] = [
     id: "builtin-assessment-nudge",
     title: "Please complete the assessment",
     builtIn: true,
-    body: "Hi {name}, before your consultation could you fill in the GoRebalance assessment? It takes about 10 minutes and lets {practitioner} come to the call already understanding your history: https://gorebalance.in/assessment",
+    body: "Hi {name}, before your consultation could you fill in the GoRebalance assessment? It takes about 10 minutes and lets {practitioner} come to the call already understanding your history: https://gorebalance.vercel.app/assessment",
   },
   {
     id: "builtin-check-in",

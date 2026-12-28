@@ -8,6 +8,7 @@ import {
   Quote,
   Images,
   Mail,
+  Phone,
   LogOut,
   Menu,
   ExternalLink,
@@ -33,6 +34,7 @@ const BASE_ROUTES = [
   { path: "/admin/testimonials", name: "Testimonials", icon: Quote },
   { path: "/admin/gallery", name: "Gallery", icon: Images },
   { path: "/admin/enquiries", name: "Enquiries", icon: Mail, badgeKey: "enquiries" },
+  { path: "/admin/contact", name: "Contact Details", icon: Phone },
 ];
 
 export default function AdminLayout() {

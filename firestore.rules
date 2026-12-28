@@ -118,6 +118,16 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // ── site settings ────────────────────────────────────────────────────
+    // The phone number, hours, email and address shown on the public site.
+    // Everyone sees them; only an admin may change them, because a changed
+    // number would send patients to somebody else.
+    match /siteSettings/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if isAdmin();
+    }
+
     // ── push tokens ──────────────────────────────────────────────────────
     // One document per admin device, keyed by its FCM token. Only an admin
     // may register or remove a device, and nobody may enumerate them: the

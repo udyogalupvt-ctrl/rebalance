@@ -5,6 +5,7 @@ import { Menu, X, Sun, Moon, ArrowRight } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { useTheme } from "@/components/shared/ThemeProvider";
 import { cn } from "@/lib/utils";
+import { brand } from "@/data/content";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { DUR, EASE_SETTLE } from "@/lib/motion";
 import { setScrollLocked } from "@/components/shared/SmoothScroll";
@@ -333,12 +334,12 @@ export function Header({ overHero = true }: HeaderProps = {}) {
               <div className="flex flex-col gap-1">
                 <p className="fs-eyebrow text-on-dark-faint">Questions? Call us</p>
                 <a
-                  href="tel:+919390414536"
+                  href={`tel:+${brand.phoneRaw}`}
                   className="font-fraunces text-2xl text-on-dark transition-colors hover:text-on-dark-accent"
                 >
-                  +91 93904 14536
+                  {brand.phone}
                 </a>
-                <p className="fs-micro text-on-dark-faint">Mon – Sat, 10 AM – 6 PM</p>
+                <p className="fs-micro text-on-dark-faint">{brand.hours}</p>
               </div>
             </motion.div>
           </motion.div>

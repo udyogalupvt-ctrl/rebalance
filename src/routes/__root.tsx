@@ -8,7 +8,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import * as React from "react";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { WhatsAppButton, BackToTop } from "@/components/shared/FloatingElements";
 import { MobileAssessmentBar } from "@/components/shared/MobileAssessmentBar";
 import { SmoothScroll, smoothScrollTo } from "@/components/shared/SmoothScroll";
@@ -16,6 +16,7 @@ import { BookingProvider } from "@/context/BookingContext";
 import { Scripts } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { DUR, EASE_SETTLE } from "@/lib/motion";
+import { applyCachedContact, loadSiteContact } from "@/lib/siteContact";
 
 import appCss from "../styles.css?url";
 
@@ -204,6 +205,9 @@ function HashScroll() {
   return null;
 }
 
+// Before the first render, so a returning visitor never sees an old number.
+applyCachedContact();
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { pathname } = useRouterState({ select: (s) => s.location });
@@ -211,6 +215,15 @@ function RootComponent() {
   // The consumer WhatsApp CTA and back-to-top belong on the marketing site
   // only - not over the admin console or the assessment form.
   const isAppRoute = pathname.startsWith("/admin") || pathname.startsWith("/assessment");
+
+  // Contact details saved in the admin panel. The page is redrawn only when
+  // they differ from what is already on screen.
+  const [contactVersion, setContactVersion] = useState(0);
+  useEffect(() => {
+    void loadSiteContact().then((changed) => {
+      if (changed) setContactVersion((v) => v + 1);
+    });
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -220,7 +233,7 @@ function RootComponent() {
             transitions, where an easing tail reads as lag rather than weight. */}
         {!isAppRoute && <SmoothScroll key="lenis" />}
         {!isAppRoute && <HashScroll />}
-        <BookingProvider>
+        <BookingProvider key={isAppRoute ? "app" : contactVersion}>
           <PageTransition pathname={pathname}>
             <Outlet />
           </PageTransition>

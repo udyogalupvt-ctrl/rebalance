@@ -16,6 +16,7 @@ import {
   deleteDoc,
   serverTimestamp,
   Timestamp,
+  type DocumentData,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { discoveryCall } from "@/data/content";
@@ -150,6 +151,24 @@ const SUBMIT_TIMEOUT_MS = 20000;
  * the promise pending — so without this a submission on a dead connection
  * spins forever instead of offering the person a retry.
  */
+/**
+ * Records are create-only for the public, so a retry after a timeout is refused
+ * when the first attempt did reach the server. That refusal means "already
+ * saved", not "failed"; on a first attempt it is a real error.
+ */
+const attempted = new Set<string>();
+async function createOnce(collectionName: string, id: string, data: DocumentData) {
+  const key = `${collectionName}/${id}`;
+  const isRetry = attempted.has(key);
+  attempted.add(key);
+  try {
+    await withTimeout(setDoc(doc(db, collectionName, id), data));
+  } catch (err) {
+    if (isRetry && (err as { code?: string }).code === "permission-denied") return;
+    throw err;
+  }
+}
+
 function withTimeout<T>(work: Promise<T>): Promise<T> {
   return Promise.race([
     work,
@@ -417,7 +436,7 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
        * to know what happened. The race turns that silence into the retry
        * message they can act on.
        */
-      await withTimeout(setDoc(doc(db, "assessments", submissionId), payload));
+      await createOnce("assessments", submissionId, payload);
 
       /*
        * Mirror a MINIMAL public status record.
@@ -436,19 +455,17 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
        */
       const phone = String(state.data.details?.phone ?? "");
       const fullName = String(state.data.details?.fullName ?? "").trim();
-      await withTimeout(
-        setDoc(doc(db, "assessmentStatus", submissionId), {
-          submissionId,
-          firstName: fullName.split(/\s+/)[0] ?? "",
-          phoneLast4: phone.slice(-4),
-          status: "new",
-          verificationStatus: discoveryCall.free
-            ? "not_required"
-            : state.data.payment.verificationStatus || "pending",
-          submittedAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        }),
-      );
+      await createOnce("assessmentStatus", submissionId, {
+        submissionId,
+        firstName: fullName.split(/\s+/)[0] ?? "",
+        phoneLast4: phone.slice(-4),
+        status: "new",
+        verificationStatus: discoveryCall.free
+          ? "not_required"
+          : state.data.payment.verificationStatus || "pending",
+        submittedAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
 
       // Clean up. The reference is kept so the tracking page can pre-fill it
       // on this device -- losing it should not mean losing access to status.

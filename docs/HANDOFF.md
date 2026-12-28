@@ -6,7 +6,9 @@ Accounts: Firebase (`rebalance-9ae91`), Vercel (`udyogalu/gorebalance`) and GitH
 
 **Where things are:** programs and prices `programGroups` in `src/data/content.ts`; free call switch `discoveryCall.free` (false brings the payment step back; `StepPayment.tsx` still has a sample UPI ID, set the real one first).
 
-**Next**
-1. URGENT: `firestore.rules` is not deployed; patient collections answer to anyone. Needs the owner's yes, then test form, tracking and admin login.
-2. Admin-editable phone and address (after the rules).
-3. From the client: launch prices confirmed or not, bowel-movement image, real email (gorebalance.com belongs to another company), domain (gorebalance.in does not open; `messageTemplates.ts` still links to it).
+**Security:** `firestore.rules` deployed 2026-12-28 (`firebase deploy --only firestore:rules --project rebalance-9ae91 --account udyogalupvt@gmail.com`). Patient data is admin-only.
+**Contact details:** admin panel > Contact Details writes `siteSettings/contact`; `src/lib/siteContact.ts` applies it over `brand`.
+
+**Next (all from the client)**
+1. Launch prices confirmed or not; bowel-movement image.
+2. Real email (gorebalance.com belongs to another company) and domain (gorebalance.in does not open).
