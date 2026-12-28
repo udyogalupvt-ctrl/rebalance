@@ -245,7 +245,7 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
     if (restored) return restored;
 
     // Pre-populate from URL params or local symptom selection
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
     let selectedSymptoms: unknown = null;
     try {
       selectedSymptoms = JSON.parse(localStorage.getItem("gr_selected_symptoms") || "null");

@@ -17,7 +17,6 @@ if (typeof window !== "undefined") {
 }
 
 const rootElement = document.getElementById("root")!;
-if (!rootElement.innerHTML) {
-  const root = createRoot(rootElement);
-  root.render(<RouterProvider router={router} />);
-}
+// Holds the build-time copy of the page (scripts/prerender.mjs); React replaces it.
+const root = createRoot(rootElement);
+root.render(<RouterProvider router={router} />);

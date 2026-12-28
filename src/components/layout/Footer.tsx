@@ -424,28 +424,6 @@ export function Footer() {
           </Reveal>
         </div>
       </div>
-
-      {/* JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "GoRebalance",
-              logo: "https://gorebalance.in/logo.png",
-              url: "https://gorebalance.in",
-              telephone: brand.phone,
-              email: brand.email,
-              founder: {
-                "@type": "Person",
-                name: brand.practitioner,
-              },
-            },
-          ]),
-        }}
-      />
     </footer>
   );
 }

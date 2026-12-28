@@ -53,6 +53,7 @@ function AssessmentShell() {
       <AssessmentHeader onSaveExit={handleSaveExit} />
 
       <main className="flex-grow pb-20 pt-10 md:pt-14">
+        {showProgress && <h1 className="sr-only">Book your consultation with Go Rebalance</h1>}
         {/*
           The stepper sits in the left margin from lg and above the form below
           it. The grid is what makes that possible without the form column

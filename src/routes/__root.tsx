@@ -18,6 +18,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { DUR, EASE_SETTLE } from "@/lib/motion";
 import { applyCachedContact, loadSiteContact } from "@/lib/siteContact";
 
+import { applySeo } from "@/data/seo";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -215,6 +216,8 @@ function RootComponent() {
   // The consumer WhatsApp CTA and back-to-top belong on the marketing site
   // only - not over the admin console or the assessment form.
   const isAppRoute = pathname.startsWith("/admin") || pathname.startsWith("/assessment");
+
+  useEffect(() => applySeo(pathname), [pathname]);
 
   // Contact details saved in the admin panel. The page is redrawn only when
   // they differ from what is already on screen.

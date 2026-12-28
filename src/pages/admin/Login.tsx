@@ -174,7 +174,7 @@ export default function AdminLogin() {
               id="email"
               type="email"
               autoComplete="email"
-              placeholder="you@gorebalance.in"
+              placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -277,7 +277,7 @@ export default function AdminLogin() {
           textDecoration: "none",
         }}
       >
-        ← Back to gorebalance.in
+        ← Back to the website
       </a>
 
       <style>{`

@@ -148,7 +148,7 @@ export default function ProtectedRoute({ children }: { children?: React.ReactNod
                 textDecoration: "none",
               }}
             >
-              ← Back to gorebalance.in
+              ← Back to the website
             </Link>
           </div>
         </div>
